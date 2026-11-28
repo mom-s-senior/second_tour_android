@@ -14,7 +14,6 @@ fun ResumeEffect(onResume: () -> Unit) {
     val currentOnResume by rememberUpdatedState(onResume)
 
     DisposableEffect(lifecycleOwner) {
-        // Registration can replay ON_RESUME for an already resumed owner.
         var registering = true
         val observer = LifecycleEventObserver { _, event ->
             if (!registering && event == Lifecycle.Event.ON_RESUME) {

@@ -11,7 +11,6 @@ class RefreshGate {
     @Synchronized
     fun launch(scope: CoroutineScope, block: suspend () -> Unit): Job? {
         if (currentJob?.isActive == true) return null
-        // Register before starting: an immediate dispatcher can enter block synchronously.
         val job = scope.launch(start = CoroutineStart.LAZY) { block() }
         currentJob = job
         job.start()

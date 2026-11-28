@@ -3,8 +3,6 @@ package ru.nto.guestmanagement.mobile.ui.form
 internal enum class InputMask {
     DATE, TIME, PHONE;
 
-    // Only help with a single digit appended at the end. Do not repair pasted
-    // invalid values or silently drop extra characters: the validator decides.
     fun apply(previous: String, input: String): String {
         if (input.length != previous.length + 1 || !input.startsWith(previous) ||
             input.last() !in '0'..'9') return input
@@ -26,7 +24,6 @@ internal enum class InputMask {
 }
 
 
-// Separators are visual only. Invalid input must remain visible and reach validation.
 internal fun phonePresentation(value: String): PhonePresentation {
     if (!value.matches(Regex("[+]7[0-9]{0,10}"))) {
         val identity = (0..value.length).toList()

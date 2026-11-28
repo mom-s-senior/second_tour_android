@@ -19,7 +19,6 @@ class ListViewModel(private val container: AppContainer) : ViewModel() {
     private val api = RequestsApi(container.httpClient)
     private val gate = RefreshGate()
     private var loggingOut = false
-    // ViewModel actions and state updates run on the main dispatcher.
     private var refreshGeneration = 0L
 
     private val _state = mutableStateOf(ListState())

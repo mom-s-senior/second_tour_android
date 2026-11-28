@@ -92,8 +92,6 @@ fun RequestFormScreen(
     }
     var submitCount by remember { mutableIntStateOf(0) }
 
-    // Scroll once after submission (including a server-side field error), not
-    // on every keystroke while a user is correcting the form.
     LaunchedEffect(submitCount, state.isLoading) {
         if (submitCount > 0 && !state.isLoading) {
             val firstError = fields.keys.firstOrNull {

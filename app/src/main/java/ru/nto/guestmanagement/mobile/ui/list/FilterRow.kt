@@ -50,7 +50,6 @@ private fun CompactFilterChip(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    // Full 48 dp touch area, with a 40 dp pill to reduce the visible gap.
     Box(
         modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clip(RoundedCornerShape(50))
