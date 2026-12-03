@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -58,11 +59,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -373,7 +370,9 @@ private fun FormField(
     visibleLabel: String = label,
 ) {
     val focusManager = LocalFocusManager.current
-    var editor by remember { mutableStateOf(TextFieldValue(value)) }
+    var editor by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        mutableStateOf(TextFieldValue(value, TextRange(value.length)))
+    }
     val displayValue = if (editor.text == value) editor else TextFieldValue(value, TextRange(value.length))
     Column(modifier = modifier.fillMaxWidth().bringIntoViewRequester(requester)) {
         Row(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -398,7 +397,6 @@ private fun FormField(
                 leadingIcon = {
                     if (singleLine) DesignIcon(icon) else Spacer(Modifier.size(20.dp))
                 },
-                visualTransformation = if (mask == InputMask.PHONE) PhoneVisualTransformation else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = keyboardType,
                     capitalization = capitalization,
@@ -544,15 +542,5 @@ private fun DesignIcon(kind: String, modifier: Modifier = Modifier, tint: Color 
                 line(12f, 12f, 16f, 14f)
             }
         }
-    }
-}
-
-private object PhoneVisualTransformation : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val presentation = phonePresentation(text.text)
-        return TransformedText(AnnotatedString(presentation.text), object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int = presentation.originalOffsets[offset]
-            override fun transformedToOriginal(offset: Int): Int = presentation.displayedOffsets[offset]
-        })
     }
 }
